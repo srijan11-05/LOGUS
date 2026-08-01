@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Page</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    /* Navbar Styles (Paste your navbar code here) */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      background-color: white;
+      border-bottom: 1px solid #ddd;
+      z-index: 1000;
+      position: sticky;
+      top: 0;
+    }
+
+    .logo h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: bold;
+      color: purple;
+    }
+
+    .search-bar {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      max-width: 400px;
+      margin: 0 20px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px 40px 10px 30px;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+    }
+
+    .search-bar i {
+      position: absolute;
+      left: 10px;
+      color: #888;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background-color: green;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .login-link, .signup-btn {
+      padding: 8px 16px;
+      border-radius: 4px;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .login-link {
+      background-color: green;
+      color: white;
+      border: 1px solid purple;
+    }
+
+    .signup-btn {
+      background-color: green;
+      color: white;
+      border: none;
+    }
+
+    .signup-btn:hover {
+      background-color: blue;
+    }
+
+    .login-link:hover {
+      background-color: purple;
+      color: white;
+    }
+
+    /* AI Section Layout */
+    .ai-section {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 40px 20px;
+      gap: 40px;
+      background: #fff;
+    }
+
+    .ai-section img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 10px;
+      object-fit: cover;
+    }
+
+    .ai-section .text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .ai-section p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #333;
+    }
+
+    @media (max-width: 768px) {
+      .ai-section {
+        flex-direction: column;
+        text-align: justify;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+    <div class="logo"><h1>LOGUS</h1></div>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search for anything">
+    </div>
+    <div class="nav-links">
+      <a href="main.php">HOME</a>
+      <a href="about.php">ABOUT</a>
+      <a href="courses.php">COURSES</a>
+      <a href="#">Plan & Pricing</a>
+    </div>
+    <div class="buttons">
+      <a href="login.php" class="login-link">Log in</a>
+      <a href="sign.php" class="signup-btn">Sign up</a>
+    </div>
+  </nav>
+
+  
+  <div class="ai-section">
+    <img src="robot.jpg" alt="AI Illustration">
+    <div class="text">
+        <h1>Artificial Intelligence</h1>
+      <p>
+           Artificial Intelligence (AI) refers to the simulation of human intelligence in machines that are programmed to think, learn, and make decisions like humans. Over the past few decades, AI has evolved from a theoretical concept to a powerful force reshaping industries, economies, and our everyday lives. At its core, AI involves the creation of algorithms and systems that can perform tasks traditionally requiring human cognition—such as visual perception, speech recognition, decision-making, and language translation. Today, AI is not just a subject of research or science fiction; it is a foundational technology behind many of the tools and applications we interact with daily, such as virtual assistants, recommendation engines, self-driving cars, and advanced robotics.
+                    
+                    AI is broadly categorized into narrow AI and general AI. Narrow AI is specialized in performing a specific task, like voice assistants (e.g., Siri, Alexa), image recognition systems, or spam filters. These systems are intelligent within a limited domain but lack the ability to perform outside their designated function. General AI, on the other hand, refers to a type of AI that can understand, learn, and apply knowledge across a wide range of tasks, similar to human intelligence. While we are far from achieving true general AI, developments in machine learning, deep learning, and neural networks are paving the way for increasingly sophisticated systems.
+                    
+                    One of the key pillars of modern AI is machine learning (ML), which allows systems to improve their performance through experience without being explicitly programmed. Using massive datasets and complex algorithms, machine learning models can identify patterns and make predictions with impressive accuracy. Deep learning, a subset of ML, involves the use of artificial neural networks with multiple layers, enabling the analysis of vast and complex datasets such as images, audio, and natural language. These technologies have unlocked breakthroughs in fields like natural language processing (NLP), computer vision, autonomous driving, and personalized medicine.
+                    
+                    The impact of AI on industries is profound. In healthcare, AI helps doctors detect diseases early through advanced diagnostic tools and image recognition. In finance, AI-powered algorithms predict market trends, automate trading, and detect fraud. In education, AI personalizes learning experiences based on individual student needs. The manufacturing sector uses AI for predictive maintenance, quality control, and supply chain optimization. AI is also revolutionizing the customer experience, enabling chatbots to provide instant support and virtual agents to handle service requests efficiently.
+                    
+                    AI is also central to the development of smart technologies and the Internet of Things (IoT). Smart homes use AI to learn user preferences and optimize lighting, temperature, and energy use. Smart cities use AI to manage traffic flow, public safety, and waste management. In agriculture, AI supports precision farming, improving crop yields while reducing resource usage. The applications are vast and growing every day, transforming the way we live and work.
+                    
+                    Despite its benefits, AI presents several challenges and ethical considerations. Concerns about job displacement, algorithmic bias, data privacy, and the transparency of decision-making processes have sparked global debates. Governments, companies, and researchers are working to develop guidelines and regulations to ensure AI is used responsibly. Initiatives in responsible AI focus on fairness, accountability, transparency, and inclusivity to build trust and ensure that AI systems benefit everyone.
+                    
+                    Another growing area of AI research is explainable AI (XAI), which seeks to make AI decisions more transparent and understandable to humans. As AI systems are increasingly used in high-stakes areas like healthcare, law enforcement, and credit scoring, it's crucial that users and stakeholders can understand how decisions are made. This transparency helps mitigate bias, improve system trustworthiness, and ensure ethical alignment with human values.
+                    
+                    The future of AI is both promising and uncertain. As technology continues to advance, we can expect AI to become more integrated into daily life, creating new opportunities for innovation while also raising important questions about the role of humans in an AI-driven world. The fusion of AI with other emerging technologies like blockchain, quantum computing, and augmented reality is expected to create entirely new possibilities and redefine what’s possible in the digital age.
+                    
+                    In education and skill development, AI plays a pivotal role. Adaptive learning platforms use AI to assess student performance in real time and offer personalized recommendations. This individualized approach improves engagement, retention, and results. Moreover, AI helps educators identify students who may need additional support, allowing timely intervention. For students and professionals, learning about AI itself has become a valuable skill. Understanding how AI works and how to apply it responsibly can open up countless career paths in software development, data science, research, and product design.
+                    
+                    In conclusion, AI is not just a technological trend—it is a paradigm shift in how machines and humans interact. As we embrace this powerful technology, we must do so thoughtfully, with a strong commitment to ethics, inclusivity, and sustainability. By combining human creativity and empathy with machine intelligence, we have the opportunity to solve some of the world's most pressing challenges and build a smarter, more connected future. Whether you're a student, developer, business leader, or curious learner, diving into the world of AI offers a chance to be at the forefront of a revolution that is shaping the next era of human progress.
+                    </p>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Course - LOGUS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      background-color: white;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: bold;
+      color: purple;
+    }
+
+    .search-bar {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      max-width: 400px;
+      margin: 0 20px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px 40px 10px 30px;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+    }
+
+    .search-bar i {
+      position: absolute;
+      left: 10px;
+      color: #888;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background-color: green;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .signup-btn {
+      background-color: green;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+
+    .signup-btn:hover {
+      background-color: blue;
+    }
+
+    .login-link {
+      padding: 8px 16px;
+      background-color: green;
+      color: white;
+      border: 1px solid purple;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .login-link:hover {
+      background-color: purple;
+      color: white;
+    }
+
+    /* Content Section */
+    .content-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 40px 10%;
+      background-color: #f4f4f4;
+    }
+
+    .description {
+      flex: 1 1 55%;
+    }
+
+    .description h2 {
+      font-size: 28px;
+      color: #222;
+    }
+
+    .description p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #333;
+    }
+
+    .card {
+      flex: 1 1 300px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-content h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .card-content p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .price {
+      color: #111;
+      font-weight: bold;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      margin-left: 5px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: #00a885;
+      color: white;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 5px;
+    }
+
+    .star-rating {
+      color: #ffa500;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+    a{
+        text-decoration:none;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+    <div class="logo"><h1>LOGUS</h1></div>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search for anything">
+    </div>
+    <div class="nav-links">
+      <a href="main.php">HOME</a>
+      <a href="about.php">ABOUT</a>
+      <a href="courses.php">COURSES</a>
+      <a href="#">Plan & Pricing</a>
+    </div>
+    <div class="buttons">
+      <a href="login.php" class="login-link">Log in</a>
+      <a href="sign.php" class="signup-btn">Sign up</a>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <section class="content-section">
+    <div class="description">
+      <h2>Excel</h2>
+      <p>
+Microsoft Excel is a powerful spreadsheet application widely used for data organization, analysis, and visualization. It allows users to create, format, and manipulate spreadsheets filled with data, making it essential for both personal and professional tasks. From simple budget tracking to complex financial modeling, Excel offers the flexibility to handle a wide range of data-related activities with ease.
+</p>
+
+<p>
+One of Excel's most notable features is its vast collection of built-in functions and formulas. These allow users to perform calculations, analyze trends, and automate repetitive tasks. Whether it’s using basic arithmetic formulas or advanced statistical and logical functions like VLOOKUP, IF, or INDEX-MATCH, Excel enables users to work more efficiently and make data-driven decisions.
+</p>
+
+<p>
+Excel also includes powerful tools for data visualization. With features like charts, graphs, conditional formatting, and pivot tables, users can turn raw data into meaningful insights. These visual tools are especially helpful in business reports and presentations, where clarity and impact are key. Pivot tables, in particular, allow users to summarize and analyze large datasets interactively.
+</p>
+
+<p>
+Another advantage of Excel is its compatibility and integration with other Microsoft Office applications and external data sources. Users can import data from databases, CSV files, or web services, and even automate workflows using Excel’s support for macros and Visual Basic for Applications (VBA). This level of integration enhances productivity across teams and departments.
+</p>
+
+<p>
+In the modern workplace, Excel is considered a critical skill. It is used across various industries—finance, marketing, engineering, education, and more. As businesses increasingly rely on data to guide decision-making, the demand for Excel proficiency continues to grow. Whether you’re a student learning data management or a professional handling business operations, Excel remains an indispensable tool for working smarter.
+</p>
+
+    </div>
+
+    <a href="#">
+      <div class="card">
+        <img src="OIP (11).jpeg" alt="AI Course Image">
+        <div class="card-content">
+          <h3>Excel</h3>
+          <p>Ashok kumar Mishra</p>
+          <div class="star-rating">⭐ 4.5 (50,686)</div>
+          <div class="price">₹589 <span class="old-price">₹2,739</span></div>
+          <div class="badge">Add to cart</div>
+        </div>
+      </div>
+    </a>
+  </section>
+</body>
+</html>

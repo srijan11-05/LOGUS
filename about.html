@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Professional Growth</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+     body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1f2937; 
+      color: #ffffff;
+      text-align: center;
+      /* min-height: 100vh; */
+      position: relative;
+    } 
+
+    .section-container {
+      padding: 60px 20px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 500;
+      color: #f3f4f6;
+      margin-bottom: 40px;
+    }
+
+    .illustration {
+      max-width: 100%;
+      height: auto;
+    }
+
+
+    .complain-tab {
+      position: fixed;
+      top: 40%;
+      right: 0;
+      background-color: #4b5563;
+      color: white;
+      padding: 12px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 14px;
+      font-weight: bold;
+      border-top-left-radius: 8px;
+      border-bottom-left-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .complain-tab i {
+      transform: rotate(90deg);
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 24px;
+      }
+
+      .complain-tab {
+        font-size: 12px;
+        padding: 10px;
+      }
+    }
+    .fnt{
+        margin-top: -20px;
+    }
+    .fno{
+        margin-top: -30px;
+    }
+    .navbar{
+    width:100%;
+    background:#111827;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+}
+
+.logo h2{
+    color:#fff;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+.nav-links li a{
+    color:white;
+    text-decoration:none;
+    font-size:16px;
+    transition:.3s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active{
+    color:#00c2ff;
+}
+
+.buttons{
+    display:flex;
+    gap:10px;
+}
+
+.login-btn{
+    color:white;
+    text-decoration:none;
+}
+
+.signup-btn{
+    background:#00c2ff;
+    color:white;
+    padding:8px 16px;
+    text-decoration:none;
+    border-radius:5px;
+}
+    
+  </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <h2>LOGUS</h2>
+        </div>
+    
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="courses.html">Courses</a></li>
+            <li><a href="pricing.html">Plan & Pricing</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    
+        <div class="buttons">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="sign.html" class="signup-btn">Sign Up</a>
+        </div>
+    </nav>
+  <div class="section-container">
+    <h1>Professional Growth for Millions of People Worldwide.</h1>
+    <img src="a45.png" alt="People working with gears" class="illustration">
+  </div>
+  <h1 class="fno">Technical learning does matter in our life.</h1>
+  <h3 class="fnt">With Logus, you will be on one page with the future world.</h3>
+  <div style="display: flex; align-items: center; justify-content: center; padding: 50px; gap: 40px; flex-wrap: wrap;">
+    <div style="max-width: 500px; color: white; font-size: 18px; line-height: 1.7;">
+      <p>
+        At <strong>Logus</strong>, we understand that technology is not just shaping the world—it’s building the future. Our platform empowers learners of all backgrounds, including those with special needs, to explore the vast universe of programming, AI, and modern computing. 
+        Whether you're preparing for a tech career or looking to understand the digital age, Logus offers resources that are inclusive, accessible, and built with purpose. 
+        <br><br>
+        Let knowledge be your ladder, and let Logus be the platform you climb it with.
+      </p>
+    </div>
+  
+    
+    <div>
+      <img src="student-experience-balance.jpeg" alt="Tech learning illustration" style="max-width: 400px; width: 100%; height: auto; border-radius: 10px;">
+    </div>
+  
+  </div>
+  
+  <div class="complain-tab">
+    <i class="fas fa-comment-alt"></i>
+    Complain
+  </div>
+
+  
+
+</body>
+</html>

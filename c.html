@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Course</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fef0e6; 
+      color: #111827;
+    }
+
+    /* Navbar Styles */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      background-color: white;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: bold;
+      color: purple;
+    }
+
+    .search-bar {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      max-width: 400px;
+      margin: 0 20px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px 40px 10px 30px;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+    }
+
+    .search-bar i {
+      position: absolute;
+      left: 10px;
+      color: #888;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background-color: green;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .login-link {
+      padding: 8px 16px;
+      background-color: green;
+      color: white;
+      border: 1px solid purple;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .login-link:hover {
+      background-color: purple;
+    }
+
+    .signup-btn {
+      background-color: green;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .signup-btn:hover {
+      background-color: blue;
+    }
+
+    /* Java Section Styles */
+    .java-container {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 40px;
+      background-color: #f4f4f4;
+    }
+
+    .java-description {
+      flex: 2;
+      padding-right: 40px;
+    }
+
+    .java-description h1 {
+      font-size: 36px;
+      color: #222;
+    }
+
+    .java-description p {
+      line-height: 1.6;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .java-card {
+      flex: 1;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .java-card img {
+      width: 100%;
+      height: auto;
+    }
+
+    .java-card h2 {
+      margin: 20px 0 10px;
+    }
+
+    .java-card ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .java-card li {
+      margin: 10px 0;
+    }
+
+    .buy-btn {
+      margin-top: 15px;
+      background-color: purple;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .buy-btn:hover {
+      background-color: darkmagenta;
+    }
+
+    @media (max-width: 768px) {
+      .java-container {
+        flex-direction: column;
+        padding: 20px;
+      }
+      .java-description {
+        padding-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+    <div class="logo"><h1>LOGUS</h1></div>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search for anything">
+    </div>
+    <div class="nav-links">
+      <a href="main.php">HOME</a>
+      <a href="about.php">ABOUT</a>
+      <a href="courses.php">COURSES</a>
+      <a href="#">Plan & Pricing</a>
+    </div>
+    <div class="buttons">
+      <a href="login.php" class="login-link">Log in</a>
+      <a href="sign.php" class="signup-btn">Sign up</a>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="java-container">
+    <div class="java-description">
+      <h1>C language</h1>
+      <p>C is a powerful, general-purpose programming language developed in the early 1970s by Dennis Ritchie at Bell Labs. It laid the foundation for many modern programming languages, including C++, Java, and Python. Known for its efficiency, simplicity, and speed, C remains one of the most widely used and influential languages in system programming and application development.</p>
+
+<p>C provides low-level access to memory and system processes, making it ideal for writing operating systems, compilers, device drivers, and embedded software. Its straightforward syntax and procedural approach allow developers to write programs that are fast and optimized for performance. The UNIX operating system itself was originally written in C, proving its strength in real-world, mission-critical applications.</p>
+
+<p>One of the defining features of C is its use of pointers, which give programmers direct control over memory management. This allows fine-tuned optimization but also requires careful handling to avoid bugs such as memory leaks or segmentation faults. Additionally, the use of functions and modular programming in C promotes code reuse and helps manage larger codebases efficiently.</p>
+
+<p>Though C lacks object-oriented features like classes or inheritance, it encourages a structured programming style that relies on well-organized functions and logical flow. Developers who learn C gain a strong understanding of core programming concepts such as loops, conditionals, data structures, and memory allocation. This foundational knowledge makes it easier to learn other programming languages later.</p>
+
+<p>In summary, C is a foundational language that continues to power critical software systems today. Its performance, portability, and ability to interact closely with hardware make it a top choice for developers working in systems programming, embedded development, and high-performance computing. Mastering C opens doors to understanding how computers truly operate at their core.</p>
+
+    </div>
+    <div class="java-card">
+      <img src="OIP (5).jpeg" alt="Java Logo">
+      <h2>C: The language that never dies</h2>
+      <ul>
+        <li>✓ Daily lectures</li>
+        <li>✓ Notes</li>
+        <li>✓ Videos</li>
+      </ul>
+      <p><strong>$29.99</strong></p>
+      <button class="buy-btn">Add to cart</button>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Course - LOGUS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      background-color: white;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: bold;
+      color: purple;
+    }
+
+    .search-bar {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      max-width: 400px;
+      margin: 0 20px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px 40px 10px 30px;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+    }
+
+    .search-bar i {
+      position: absolute;
+      left: 10px;
+      color: #888;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background-color: green;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .signup-btn {
+      background-color: green;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+
+    .signup-btn:hover {
+      background-color: blue;
+    }
+
+    .login-link {
+      padding: 8px 16px;
+      background-color: green;
+      color: white;
+      border: 1px solid purple;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .login-link:hover {
+      background-color: purple;
+      color: white;
+    }
+
+    /* Content Section */
+    .content-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 40px 10%;
+      background-color: #f4f4f4;
+    }
+
+    .description {
+      flex: 1 1 55%;
+    }
+
+    .description h2 {
+      font-size: 28px;
+      color: #222;
+    }
+
+    .description p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #333;
+    }
+
+    .card {
+      flex: 1 1 300px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-content h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .card-content p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .price {
+      color: #111;
+      font-weight: bold;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      margin-left: 5px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: #00a885;
+      color: white;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 5px;
+    }
+
+    .star-rating {
+      color: #ffa500;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+    a{
+        text-decoration:none;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+    <div class="logo"><h1>LOGUS</h1></div>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search for anything">
+    </div>
+    <div class="nav-links">
+      <a href="main.php">HOME</a>
+      <a href="about.php">ABOUT</a>
+      <a href="courses.php">COURSES</a>
+      <a href="#">Plan & Pricing</a>
+    </div>
+    <div class="buttons">
+      <a href="login.php" class="login-link">Log in</a>
+      <a href="sign.php" class="signup-btn">Sign up</a>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <section class="content-section">
+    <div class="description">
+      <h2>Networking</h2>
+      <p>Networking refers to the practice of connecting computers and other devices to share resources, information, and services. It is the backbone of modern communication and computing, enabling systems to communicate locally and globally. From small home networks to massive enterprise systems and the global Internet, networking forms the foundation of how data flows between devices.</p>
+
+<p>At its core, networking includes both hardware components like routers, switches, cables, and access points, and software elements such as protocols and firewalls. Common types of networks include Local Area Networks (LANs), Wide Area Networks (WANs), and wireless networks like Wi-Fi. These networks allow users to access the Internet, share files and printers, collaborate in real time, and connect to cloud services.</p>
+
+<p>One of the key concepts in networking is the OSI (Open Systems Interconnection) model, which divides communication into seven layers — from the physical transmission of data to application-level interactions. Protocols like TCP/IP, DNS, DHCP, and HTTP define the rules for data exchange. Understanding these protocols is essential for configuring and troubleshooting networks.</p>
+
+<p>Networking also plays a crucial role in security and data management. Network administrators must ensure secure communication, prevent unauthorized access, and maintain consistent performance. Techniques such as subnetting, firewall configuration, VPN setup, and monitoring tools help maintain the efficiency and safety of a network. With the rise of remote work and cloud platforms, managing secure and scalable networks is more important than ever.</p>
+
+<p>In conclusion, networking is a vital skill for anyone pursuing careers in IT, cybersecurity, or systems administration. As businesses and services continue to shift online, the demand for professionals who can design, maintain, and secure networks continues to grow. From setting up small office systems to managing global data centers, networking expertise is a critical part of the digital world.</p>
+
+    </div>
+
+    <a href="net.php">
+    <div class="card">
+      <img src="networking.jpg" alt="Course 5">
+      <div class="card-content">
+        <h3>Networking: In networking, every connection counts</h3>
+        <p>Ashok kumar Mishra</p>
+        <div class="star-rating">⭐ 4.4 (123)</div>
+        <div class="price">₹499 <span class="old-price">₹1,299</span></div>
+        <div class="badge">Add to cart</div>
+      </div>
+    </div>
+  </a>
+  </section>
+</body>
+</html>

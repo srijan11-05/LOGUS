@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Course - LOGUS</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    /* Navbar */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      background-color: white;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: bold;
+      color: purple;
+    }
+
+    .search-bar {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      max-width: 400px;
+      margin: 0 20px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px 40px 10px 30px;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+    }
+
+    .search-bar i {
+      position: absolute;
+      left: 10px;
+      color: #888;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background-color: green;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .signup-btn {
+      background-color: green;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      text-decoration: none;
+      display: inline-block;
+      transition: background-color 0.3s ease;
+    }
+
+    .signup-btn:hover {
+      background-color: blue;
+    }
+
+    .login-link {
+      padding: 8px 16px;
+      background-color: green;
+      color: white;
+      border: 1px solid purple;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .login-link:hover {
+      background-color: purple;
+      color: white;
+    }
+
+    /* Content Section */
+    .content-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 30px;
+      padding: 40px 10%;
+      background-color: #f4f4f4;
+    }
+
+    .description {
+      flex: 1 1 55%;
+    }
+
+    .description h2 {
+      font-size: 28px;
+      color: #222;
+    }
+
+    .description p {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #333;
+    }
+
+    .card {
+      flex: 1 1 300px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    .card-content {
+      padding: 15px;
+    }
+
+    .card-content h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .card-content p {
+      font-size: 13px;
+      color: #666;
+    }
+
+    .price {
+      color: #111;
+      font-weight: bold;
+    }
+
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      margin-left: 5px;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: #00a885;
+      color: white;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 5px;
+    }
+
+    .star-rating {
+      color: #ffa500;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+    a{
+        text-decoration:none;
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+    <div class="logo"><h1>LOGUS</h1></div>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search for anything">
+    </div>
+    <div class="nav-links">
+      <a href="main.php">HOME</a>
+      <a href="about.php">ABOUT</a>
+      <a href="courses.php">COURSES</a>
+      <a href="#">Plan & Pricing</a>
+    </div>
+    <div class="buttons">
+      <a href="login.php" class="login-link">Log in</a>
+      <a href="sign.php" class="signup-btn">Sign up</a>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <section class="content-section">
+    <div class="description">
+      <h2>Machine Learning</h2>
+      <p>
+Machine Learning (ML) is a branch of artificial intelligence that enables systems to learn from data and improve their performance without being explicitly programmed. At its core, ML focuses on developing algorithms that can identify patterns in data, make decisions, and adapt over time. Whether it’s a recommendation system on a shopping website or spam filtering in your email, machine learning is the technology driving intelligent automation behind the scenes.
+</p>
+
+<p>
+One of the key aspects of machine learning is training models on historical data. During this process, algorithms learn relationships between inputs and outputs by analyzing examples. There are several types of machine learning: supervised learning, where the model is trained on labeled data; unsupervised learning, which involves finding patterns in unlabeled data; and reinforcement learning, where an agent learns to make decisions by interacting with its environment and receiving feedback in the form of rewards or penalties.
+</p>
+
+<p>
+Supervised learning is used in applications like fraud detection, image recognition, and medical diagnosis, where the system learns from past data to make predictions. Unsupervised learning, on the other hand, is commonly used for clustering and anomaly detection, such as grouping similar customers or identifying outliers in a dataset. Reinforcement learning is widely applied in robotics and game development, enabling systems to learn optimal actions through trial and error.
+</p>
+
+<p>
+Machine learning plays a vital role in many industries. In finance, ML models are used to assess credit risk and automate trading. In healthcare, machine learning algorithms help in disease prediction and drug discovery. The retail industry uses ML to forecast demand and personalize customer experiences. With the explosion of data in today's digital world, the ability of machine learning to process large datasets and provide accurate predictions is transforming how organizations operate.
+</p>
+
+<p>
+As machine learning continues to evolve, it raises important questions about ethics, bias, and transparency. It's crucial for developers to ensure that models are fair, explainable, and secure. Understanding how these systems work and how to apply them responsibly is a valuable skill in the modern tech landscape. With its growing impact across sectors, machine learning remains one of the most exciting and in-demand fields in data science and artificial intelligence.
+</p>
+
+    </div>
+
+    <a href="#">
+      <div class="card">
+        <img src="OIP (9).jpeg" alt="AI Course Image">
+        <div class="card-content">
+          <h3>Machine Learning:</h3>
+          <p>Ashok kumar Mishra</p>
+          <div class="star-rating">⭐ 4.5 (50,686)</div>
+          <div class="price">₹589 <span class="old-price">₹2,739</span></div>
+          <div class="badge">Add to cart</div>
+        </div>
+      </div>
+    </a>
+  </section>
+</body>
+</html>

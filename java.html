@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Course</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fef0e6; 
+      color: #111827;
+    }
+
+    /* Navbar Styles */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      background-color: white;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: bold;
+      color: purple;
+    }
+
+    .search-bar {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      max-width: 400px;
+      margin: 0 20px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 10px 40px 10px 30px;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+    }
+
+    .search-bar i {
+      position: absolute;
+      left: 10px;
+      color: #888;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #000;
+      font-weight: bold;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background-color: green;
+      transition: 0.3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .login-link {
+      padding: 8px 16px;
+      background-color: green;
+      color: white;
+      border: 1px solid purple;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s ease;
+    }
+
+    .login-link:hover {
+      background-color: purple;
+    }
+
+    .signup-btn {
+      background-color: green;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .signup-btn:hover {
+      background-color: blue;
+    }
+
+    /* Java Section Styles */
+    .java-container {
+      display: flex;
+      flex-wrap: wrap;
+      padding: 40px;
+      background-color: #f4f4f4;
+    }
+
+    .java-description {
+      flex: 2;
+      padding-right: 40px;
+    }
+
+    .java-description h1 {
+      font-size: 36px;
+      color: #222;
+    }
+
+    .java-description p {
+      line-height: 1.6;
+      font-size: 16px;
+      color: #333;
+    }
+
+    .java-card {
+      flex: 1;
+      background: white;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+    }
+
+    .java-card img {
+      width: 100%;
+      height: auto;
+    }
+
+    .java-card h2 {
+      margin: 20px 0 10px;
+    }
+
+    .java-card ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    .java-card li {
+      margin: 10px 0;
+    }
+
+    .buy-btn {
+      margin-top: 15px;
+      background-color: purple;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .buy-btn:hover {
+      background-color: darkmagenta;
+    }
+
+    @media (max-width: 768px) {
+      .java-container {
+        flex-direction: column;
+        padding: 20px;
+      }
+      .java-description {
+        padding-right: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+    <div class="logo"><h1>LOGUS</h1></div>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search for anything">
+    </div>
+    <div class="nav-links">
+      <a href="main.php">HOME</a>
+      <a href="about.php">ABOUT</a>
+      <a href="courses.php">COURSES</a>
+      <a href="#">Plan & Pricing</a>
+    </div>
+    <div class="buttons">
+      <a href="login.php" class="login-link">Log in</a>
+      <a href="sign.php" class="signup-btn">Sign up</a>
+    </div>
+  </nav>
+
+  <!-- CONTENT -->
+  <div class="java-container">
+    <div class="java-description">
+      <h1>Java</h1>
+      <p>Java is one of the most popular enterprise development languages as well as mobile device development tools. It is an open-source language that covers a broad spectrum of applications including web, cloud, desktop, and mobile.</p>
+      <p>This path will take you from the very beginning, with no Java knowledge, all the way to being an expert in the language. The latest LTS version of Java is used for all courses in the path.</p>
+      <p>First, you will learn about the fundamental concepts and language constructs of the Java language, including object-orientation (OO). Then you will move on to more specific, in-depth coverage of Java 17 and topics that a Java developer will use on a day-to-day basis, including error handling, working with lists and generics, accessing data and working asynchronously. This path also covers fundamentals such as Unit Testing and QA using Java.</p>
+      <p>Finally, with most code constructs known, you can learn more about best practices to create your next Java application. You’ll learn how to apply SOLID principles, design patterns and how to refactor existing Java code.</p>
+    </div>
+    <div class="java-card">
+      <img src="https://upload.wikimedia.org/wikipedia/en/3/30/Java_programming_language_logo.svg" alt="Java Logo">
+      <h2>Java: Write once, run anywhere</h2>
+      <ul>
+        <li>✓ Daily lectures</li>
+        <li>✓ Notes</li>
+        <li>✓ Videos</li>
+      </ul>
+      <p><strong>$29.99</strong></p>
+      <button class="buy-btn">Add to cart</button>
+    </div>
+  </div>
+
+</body>
+</html>

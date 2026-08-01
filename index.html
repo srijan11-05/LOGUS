@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LOGUS - Animated Carousel</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+      <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+    <div class="logo"><h1>LOGUS</h1></div>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search for anything"onkeyup="searchPage()">
+    </div>
+    <div class="nav-links">
+      <a href="index.html">HOME</a>
+      <a href="about.html">ABOUT</a>
+      <a href="courses.html">COURSES</a>
+      <a href="#">Plan & Pricing</a>
+    </div>
+    <div class="sidebar" id="sidebar">
+        <h2>Menu</h2><br><br>
+        <a href="courses.html">COURSES</a>
+        <a href="login.html">LOGIN</a>
+        <a href="sign.html">SIGN UP</a>
+        <p onclick="toggleSidebar()" style="margin-top:10px;">Close</p>
+      </div>
+    <div class="buttons">
+    <a href="login.html" class="login-link">Log in</a>
+    <a href="sign.html" class="signup-btn">Sign up</a>
+          </div>
+  </nav>
+  <div class="ark">
+  <marquee behavior="scroll" direction="left">" Code. Create. Conquer.!! Write the Future, One Line at a Time!! & Where Logic Meets Innovation."</marquee>
+</div>
+  <div class="slideshow" id="slideshow">
+     <img src="pexels-lenin-estrada-117221-2569997.jpg"class="active"  alt="Slide 1">
+    <img src="pexels-nickoloui-2473183.jpg" alt="Slide 2">
+    <img src="pexels-luis-gomes-166706-546819.jpg" alt="Slide 3">
+    <img src="wp1.jpg" alt="Slide 4">
+    <img src="pexels-maumascaro-912388.jpg" alt="Slide 5">
+    <img src="pexels-serpstat-177219-572056.jpg" alt="Slide 6">
+  </div>
+  <h1 id="r">Ready to reimagine your career?</h1>
+  <h3>Programming: where ideas become actions.</h3>
+  <div class="carousel-container">
+    <div class="carousel-arrow left" onclick="moveSlide(-1)">&#10094;</div>
+    <div class="carousel-track" id="carousel-track">
+      <a href="python.html">
+      <div class="course-card">
+        <img src="OIP (1).jpeg">
+        <div class="course-content">
+          <h3>Python: Where clarity meets power</h3>
+          <ul><li>✓ Daily lectures</li><li>✓ Notes</li><li>✓ Videos</li></ul>
+          <div class="price">$40.00</div>
+          <button class="buy-btn">Add to cart</button>
+        </div>
+      </div>
+      </a>
+    <a href="java.html">
+      <div class="course-card">
+        <img src="java.jpg">
+        <div class="course-content">
+          <h3>Java: Write once, run anywhere</h3>
+          <ul><li>✓ Daily lectures</li><li>✓ Notes</li><li>✓ Videos</li></ul>
+          <div class="price">$29.99</div>
+          <button class="buy-btn">Add to cart</button>
+        </div>
+      </div>
+      </a>
+      <a href="c++.html">
+      <div class="course-card">
+        <img src="OIP (2).jpeg">
+        <div class="course-content">
+          <h3>C++: Power comes with control</h3>
+          <ul><li>✓ Daily lectures</li><li>✓ Notes</li><li>✓ Videos</li></ul>
+          <div class="price">$20.99</div>
+          <button class="buy-btn">Add to cart</button>
+        </div>
+      </div>
+      </a>
+    <a href="html.html">
+      <div class="course-card">
+        <img src="OIP (3).jpeg">
+        <div class="course-content">
+          <h3>PHP: Write fast. Run faster</h3>
+          <ul><li>✓ Daily lectures</li><li>✓ Notes</li><li>✓ Videos</li></ul>
+          <div class="price">$36.00</div>
+          <button class="buy-btn">Add to cart</button>
+        </div>
+      </div>
+      </a>
+      
+    </div>
+    <div class="carousel-arrow right" onclick="moveSlide(1)">&#10095;</div>
+  </div>
+  <div class="earn">
+    <h1>Digitalpreneurship!!</h1>
+  </div>
+  <h1 class="hi">Explore Our Top Online Freelancing Courses</h1>
+  <div class="slider-container">
+  <div class="slider" id="cardSlider">
+  <a href="ai.html">
+    <div class="card">
+      <img src="OIP (7).jpeg" alt="Course 1">
+      <div class="card-content">
+        <h3>The Complete AI Guide: "<br>" Learn 
+          ChatGPT...</h3>
+        <p>Ashok kumar Mishra</p>
+        <div class="star-rating">⭐ 4.5 (50,686)</div>
+        <div class="price">₹589 <span class="old-price">₹2,739</span></div>
+        <div class="badge" style="background: #00a885;">Add to cart</div>
+      </div>
+    </div>
+  </a>
+  <a href="webd.html">
+    <div class="card">
+      <img src="webd.jpg" alt="Course 2" class="web">
+      <div class="card-content">
+        <h3>Website Development:"<br>" Design is intelligence made visible.</h3>
+        <p>Ashok kumar Mishra</p>
+        <div class="star-rating">⭐ 4.3 (1,937)</div>
+        <div class="price">₹589 <span class="old-price">₹3,199</span></div>
+        <div class="badge">Add to cart</div>
+      </div>
+    </div>
+  </a>
+  <a href="marketing.html">
+    <div class="card">
+      <img src="Digital.jpg" alt="Course 3">
+      <div class="card-content">
+        <h3>Digital Marketing: "Traffic is power"</h3>
+        <p>Ashok kumar Mishra</p>
+        <div class="star-rating">⭐ 4.6 (757)</div>
+        <div class="price">₹669 <span class="old-price">₹889</span></div>
+        <div class="badge">Add to cart</div>
+      </div>
+    </div>
+  </a>
+  <a href="cyber.html">
+    <div class="card">
+      <img src="cyber.jpg" alt="Course 4">
+      <div class="card-content">
+        <h3>Cyber Security: "<br>"Hackers don’t break in, they log in</h3>
+        <p>Ashok kumar Mishra</p>
+        <div class="star-rating">⭐ 4.2 (333)</div>
+        <div class="price">₹599 <span class="old-price">₹799</span></div>
+        <div class="badge">Add to cart</div>
+      </div>
+    </div>
+  </a>
+  <a href="net.html">
+    <div class="card">
+      <img src="networking.jpg" alt="Course 5">
+      <div class="card-content">
+        <h3>Networking: In networking, every connection counts</h3>
+        <p>Ashok kumar Mishra</p>
+        <div class="star-rating">⭐ 4.4 (123)</div>
+        <div class="price">₹499 <span class="old-price">₹1,299</span></div>
+        <div class="badge">Add to cart</div>
+      </div>
+    </div>
+  </a>
+  <a href="app.html">
+    <div class="card">
+      <img src="app.webp" alt="Course 6">
+      <div class="card-content">
+        <h3>Application Development: Apps aren't built. They're crafted</h3>
+        <p>Ashok kumar Mishra</p>
+        <div class="star-rating">⭐ 4.8 (412)</div>
+        <div class="price">₹749 <span class="old-price">₹2,499</span></div>
+        <div class="badge" style="background: #00a885;">Add to cart</div>
+      </div>
+    </div>
+  </a>
+<a href="hardware.html">
+    <div class="card">
+      <img src="hardware.avif" alt="Course 7">
+      <div class="card-content">
+        <h3>Hardware: "Built to last. Engineered to lead."</h3>
+        <p>Alice Jones</p>
+        <div class="star-rating">⭐ 4.7 (689)</div>
+        <div class="price">₹599 <span class="old-price">₹1,899</span></div>
+        <div class="badge">Add to cart</div>
+      </div>
+    </div>
+  </div>
+</a>
+  <div class="scroll-arrow" onclick="scrollSlider()">&#10095;</div>
+</div>
+<section class="hero-section">
+    <div class="hero-text">
+      <h1>AI for Business Leaders</h1>
+      <p>Build an AI-habit for you and your team that builds hands-on skills to help you lead effectively.</p>
+      <a href="ai1.html">Start Learning →</a>
+    </div>
+    <div class="card-stack">
+      <img src="ai_for_business_leaders_photo__1_.png" alt="img1">
+    </div>
+  </section>
+  <div class="popup-form" id="popupForm">
+      <div class="popup-content">
+        <span class="close-btn" onclick="closePopup()">&times;</span>
+        <div class="form-left">
+          <h2>Advance Your Career</h2>
+          <p>Fill in your information, and our team will connect with you shortly.</p>
+          <form>
+            <input type="text" placeholder="Full name *" required><br>
+            <input type="email" placeholder="Email address *" required><br>
+            <input type="tel" placeholder="Mobile number *" required><br>
+            <select required>
+              <option value="">Select course *</option>
+              <option>Web Development</option>
+              <option>AI & ML</option>
+              <option>Cyber Security</option>
+              <option>Python</option>
+              <option>Java</option>
+              <option>JavaScript</option>
+              <option>PHP</option>
+              <option>Application Development</option>
+              <option>Others</option>
+            </select><br>
+            <label><input type="checkbox" required> I authorize contact via email, SMS, WhatsApp, and voice call.</label><br>
+           
+            <input type="submit" value="Apply Now" class="apply-btn">
+          </form>
+        </div>
+        <div class="form-right">
+          <img src="helplady.webp" alt="Representative" />
+        </div>
+      </div>
+    </div>
+    <div class="fixed-contact-bar">
+        <a href="tel:+919229068722" class="contact-link">
+          <i class="fas fa-comments"></i>
+          <span>Chat</span>
+        </a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kashyapsrijan11@gmail.com&su=Inquiry&body=Hello," target="_blank" class="contact-link">
+          <i class="fas fa-envelope"></i>
+          <span>Email</span>
+        </a>
+        <a href="tel:+919229068722" class="contact-link">
+          <i class="fas fa-mobile-alt"></i>
+          <span>Text</span>
+        </a>
+      </div>
+<footer style="background-color: #2e2e2e; color: white; padding: 40px 20px 20px;">
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+    <div style="flex: 1 1 250px; margin-bottom: 20px;">
+      <img src="Screenshot 2025-07-30 152449.png" alt="LOGUS Logo" style="width: 150px;height: 150; margin-bottom: 10px;">
+    </div>
+    <div style="flex: 3 1 500px; display: flex; justify-content: space-between; flex-wrap: wrap;">
+      <div>
+        <p><strong>Learning</strong></p>
+        <p>Learning Catalog</p>
+        <p>Find an Academy</p>
+        <p>Career Resources</p>
+      </div>
+      <div>
+        <p><strong>Partner</strong></p>
+        <p>Teach with us</p>
+        <p>Partner with us</p>
+        <p>Find an ASC or ITC Partner</p>
+      </div>
+      <div>
+        <p><strong>Support</strong></p>
+        <p>Support</p>
+        <a href="about.html" style="color: white; text-decoration: none;">About Us</a>
+      </div>
+    </div>
+    <div style="flex: 1 1 200px; text-align: right;">
+      <a href="#" style="color: white; margin: 0 5px;"><i class="fab fa-youtube fa-lg"></i></a>
+      <a href="#" style="color: white; margin: 0 5px;"><i class="fab fa-facebook-f fa-lg"></i></a>
+      <a href="#" style="color: white; margin: 0 5px;"><i class="fab fa-instagram fa-lg"></i></a>
+      <a href="#" style="color: white; margin: 0 5px;"><i class="fab fa-linkedin-in fa-lg"></i></a>
+      <a href="#" style="color: white; margin: 0 5px;"><i class="fab fa-x-twitter fa-lg"></i></a>
+    </div>
+  </div>
+  <hr style="margin: 20px 0; border-color: #444;">
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; font-size: 14px;">
+    <p>© 2025 LOGUS. All rights reserved.</p>
+    <div>
+      <a href="#" style="color: white; margin-right: 15px;">Terms</a>
+      <a href="#" style="color: white; margin-right: 15px;">Privacy</a>
+      <a href="#" style="color: white; margin-right: 15px;">Cookies</a>
+      <a href="#" style="color: white; margin-right: 15px;">Accessibility</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

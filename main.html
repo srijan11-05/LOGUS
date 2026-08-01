@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LOGUS - Animated Carousel</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f8f8f8;
+    }
+ .navbar {
+      position: sticky;
+      top: 0;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 20px;
+      border-bottom: 1px solid #ddd;
+      background-color: white;
+      z-index: 1000;     
+    }
+    .logo h1 {
+      font-size: 24px;
+      font-weight: bold;
+      color: purple;
+    }
+    .search-bar {
+      flex: 1;
+      position: relative;
+    }
+    .search-bar input {
+      width: 70%;
+      padding: 10px 40px;
+      border-radius: 30px;
+      border: 1px solid #ccc;
+      margin-left: 80px;
+    }
+    .search-bar i {
+      position: absolute;
+      top: 50%;
+      left: 95px;
+      transform: translateY(-50%);
+      color: #888;
+    }
+    .nav-links a {
+      margin: 0 10px;
+      text-decoration: none;
+      font-size: 18px;
+      color: #333;
+      font-family: fantasy;
+      text-align: center;
+      margin-left: 50px; 
+    }
+    .buttons button {
+      margin-left: 10px;
+      padding: 8px 16px;
+      border-radius: 4px;
+      border: 1px solid purple;
+      cursor: pointer;
+    }
+    .slideshow {
+      width: 80%;
+      margin: 20px auto;
+      height: 300px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+    .slideshow img {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 1s ease;
+      object-fit: cover;
+    }
+    .slideshow img.active {
+      opacity: 1;
+    }
+    .carousel-container {
+      position: relative;
+      width: 90%;
+      margin: 50px auto;
+      overflow: hidden;
+    }
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+    .course-card {
+      min-width: 300px;
+      margin: 0 10px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .course-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .course-content {
+      padding: 15px;
+    }
+    .course-content h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .course-content ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px;
+    }
+    .course-content ul li {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 5px;
+    }
+    .price {
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .buy-btn {
+      background-color: purple;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 24px;
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 1;
+    }
+    .carousel-arrow.left {
+      left: 0;
+    }
+    .carousel-arrow.right {
+      right: 0;
+    }
+    #r{
+        margin-left: 30px;
+        font-family: algerian;
+    }
+    h3{
+        margin-left: 30px;
+    }
+    .signup-btn {
+  background-color: green;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+.signup-btn:hover {
+  background-color: blue;
+}
+.sidebar {
+      position: fixed;
+      top: 0;
+      left: -50%;
+      width: 20%;
+      height: 100vh;
+      background-color: rgba(0, 0, 0, 0.9);
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      transition: 0.3s ease;
+      z-index: 1000;
+      cursor: pointer;
+    }
+    .sidebar.active {
+      left: 0;
+    }
+    .sidebar a{
+      color:white;
+      margin-top:10px;
+      font-size:18px;
+    }
+    .menu-btn {
+      font-size: 24px;
+      cursor: pointer;
+    }
+    .ark{
+      background-color: black;
+      color: white;     
+    }
+    .ark marquee{
+      line-height:25px;
+    }
+    .nav-links{
+  display: flex;
+  gap: 20px;
+}
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  color: black;
+  padding: 5px 0;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  background-color: green;
+  transition: width 0.3s ease;
+}
+.login{
+  padding: 10px;
+}
+.nav-links a:hover::after {
+  width: 100%;
+}
+.slider-container {
+      position: relative;
+      overflow: hidden;
+      margin-left: 100px;
+    }
+    .slider {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      gap: 20px;
+      padding-bottom: 10px;
+    }
+    .card {
+      min-width: 300px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      flex-shrink: 0;
+      margin-top: 20px;
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+    .card-content {
+      padding: 15px;
+    }
+    .card-content h3 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .card-content p {
+      font-size: 13px;
+      color: #666;
+    }
+    .price {
+      color: #111;
+      font-weight: bold;
+    }
+    .old-price {
+      text-decoration: line-through;
+      color: gray;
+      margin-left: 5px;
+    }
+    .badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: #5f4fff;
+      color: white;
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: 5px;
+    }
+    .scroll-arrow {
+      position: absolute;
+      top: 40%;
+      right: 0;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .scroll-arrow:hover {
+      background: #eee;
+    }
+    .star-rating {
+      color: #ffa500;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+    .hi{
+      margin-left: 20px;
+      font-family: algerian;
+      margin-top: 20px;
+    }
+    .earn{
+      width: 100%;
+      height: 60px;
+      border: 2px inset black;
+      text-align: center;
+      line-height: 50px;
+      background: linear-gradient(rgb(34, 2, 2), red);
+      color: white
+    }
+    a{
+      text-decoration: none;
+      color: black;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #fff;
+    }
+    .hero-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 50px 80px;
+      flex-wrap: wrap;
+    }
+    .hero-text {
+      max-width: 400px;
+    }
+    .hero-text h1 {
+      font-size: 36px;
+      margin-bottom: 20px;
+    background: linear-gradient(90deg, red, darkgreen);
+   -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: bold;
+    }
+    .hero-text p {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 30px;
+    }
+    .hero-text a {
+      text-decoration: none;
+      border: 1.5px solid #5f4fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      color: #5f4fff;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+    .hero-text a:hover {
+      background-color: #5f4fff;
+      color: white;
+    }
+    .card-stack {
+      position: relative;
+      width: 600px;
+      height: 500px;
+    }
+    .card-stack img {
+      position: absolute;
+      width: 600px;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 20px;
+      transition: transform 0.4s ease;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    .popup-form {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.7);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+}
+.popup-content {
+  background: #fffbea;
+  width: 80%;
+  max-width: 900px;
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  border-radius: 10px;
+  position: relative;
+}
+.form-left {
+  flex: 1;
+  padding-right: 20px;
+}
+.form-left h2 {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  color: #222;
+}
+.form-left input,
+.form-left select {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+.form-left label {
+  font-size: 14px;
+  color: #333;
+}
+.apply-btn {
+  background-color: #f68b4b;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  font-weight: bold;
+  border-radius: 25px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.form-right img {
+  width: 250px;
+  height: auto;
+  border-radius: 10px;
+}
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 20px;
+  font-size: 28px;
+  cursor: pointer;
+}
+.fixed-contact-bar {
+  position: fixed;
+  top: 40%;
+  right: 0;
+  transform: translateY(-50%);
+  background: white;
+  border: 1px solid #ddd;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  z-index: 9999;
+}
+.contact-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 10px;
+  border-bottom: 1px solid #eee;
+  text-decoration: none;
+  color: #0d1b2a;
+  transition: background 0.3s ease;
+}
+.contact-link:hover {
+  background-color: #f0f0f0;
+}
+.contact-link i {
+  font-size: 20px;
+  color: #e74c3c;
+  margin-bottom: 5px;
+}
+.contact-link span {
+  font-size: 13px;
+  font-weight: bold;
+}  
+.login-link {
+  padding: 8px 16px;
+  background-color: white;
+  color: black;
+  background-color:green;
+  color:white;
+  border: 1px solid purple;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: bold;
+  display: inline-block;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+.login-link:hover {
+  background-color: purple;
+  color: white;
+}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+      <div class="menu-btn" onclick="toggleSidebar()">☰</div>
+    <div class="logo"><h1>LOGUS</h1></div>
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" placeholder="Search for anything"onkeyup="searchPage()">
+    </div>
+    <div class="nav-links">
+      <a href="main.php">HOME</a>
+      <a href="about.php">ABOUT</a>
+      <a href="courses.php">COURSES</a>
+      <a href="#">Plan & Pricing</a>
+    </div>
+    <div class="sidebar" id="sidebar">
+        <h2>Menu</h2><br><br>
+        <a href="courses.php">COURSES</a>
+        <a href="login.php">LOGIN</a>
+        <a href="sign.php">SIGN UP</a>
+        <p onclick="toggleSidebar()" style="margin-top:10px;">Close</p>
+      </div>
+    <div class="buttons">
+    <a href="login.php" class="login-link">Log in</a>
+    <a href="sign.php" class="signup-btn">Sign up</a>
+          </div>
+  </nav>
+  <div class="ark">
+  <marquee behavior="scroll" direction="left">" Code. Create. Conquer.!! Write the Future, One Line at a Time!! & Where Logic Meets Innovation."</marquee>
+</div>
+  <div class="slideshow" id="slideshow">
+     <img src="pexels-lenin-estrada-117221-2569997.jpg"class="active"  alt="Slide 1">
+    <img src="pexels-nickoloui-2473183.jpg" alt="Slide 2">
+    <img src="pexels-luis-gomes-166706-546819.jpg" alt="Slide 3">
+    <img src="wp1.jpg" alt="Slide 4">
+    <img src="pexels-maumascaro-912388.jpg" alt="Slide 5">
+    <img src="pexels-serpstat-177219-572056.jpg" alt="Slide 6">
+  </div>
+  <h1 id="r">Ready to reimagine your career?</h1>
+  <h3>Programming: where ideas become actions.</h3>
+  <div class="carousel-container">
+    <div class="carousel-arrow left" onclick="moveSlide(-1)">&#10094;</div>
+    <div class="carousel-track" id="carousel-track">
+      <a href="python.php">
+      <div class="course-card">
+        <img src="OIP (1).jpeg">
+        <div class="course-content">
+          <h3>Python: Where clarity meets power</h3>
+          <ul><li>✓ Daily lectures</li><li>✓ Notes</li><li>✓ Videos</li></ul>
+          <div class="price">$40.00</div>
+          <button class="buy-btn">Add to cart</button>
+        </div>
+      </div>
+      </a>
+    <a href="java.php">
+      <div class="course-card">
+        <img src="wp7250277.webp">
+        <div class="course-content">
+          <h3>Java: Write once, run anywhere</h3>
+          <ul><li>✓ Daily lectures</li><li>✓ Notes</li><li>✓ Videos</li></ul>
+          <div class="price">$29.99</div>
+          <button class="buy-btn">Add to cart</button>
+        </div>
+      </div>
+      </a>
+      <a href="c++.php">
+      <div class="course-card">
+        <img src="OIP (2).jpeg">
+        <div class="course-content">
+          <h3>C++: Power comes with control</h3>
+          <ul><li>✓ Daily lectures</li><li>✓ Notes</li><li>✓ Videos</li></ul>
+          <div class="price">$20.99</div>
+          <button class="buy-btn">Add to cart</button>
+        </div>
+      </div>
+      </a>
+    <a href="php.php">
+      <div class="course-card">
+        <img src="OIP (3).jpeg">
+        <div class="course-content">
+          <h3>PHP: Write fast. Run faster</h3>
+          <ul><li>✓ Daily lectures</li><li>✓ Notes</li><li>✓ Videos</li></ul>
+          <div class="price">$36.00</div>
+          <button class="buy-btn">Add to cart</button>
+        </div>
+      </div>
+      </a>
+      <a href="js.php">
+      <div class="course-card">
+        <img src="OIP (4).jpeg">
+        <div class="course-content">
+          <h3>JavaScript: Code that breathes</h3>
+          <ul><li>✓ Daily lectures</li><li>✓ Notes</li><li>✓ Videos</li></ul>
+          <div class="price">$33.00</div>
+          <button class="buy-btn">Add to cart</button>
+        </div>
+      </div>
+      </a>
+      <a href="c.php">
+      <div class="course-card">
+        <img src="OIP (5).jpeg">
+        <div class="course-content">
+          <h3>C: The language that never dies</h3>
+          <ul><li>✓ Daily lectures</li><li>✓ Notes</li><li>✓ Videos</li></ul>
+          <div class="price">$19.00</div>
+          <button class="buy-btn">Add to cart</button>
+        </div>
+      </div>
+      </a>
+      <a href="dsa.php">
+      <div class="course-card">
+            <img src="OIP (6).jpeg">
+            <div class="course-content">
+              <h3>"DSA : It is not just code — it's logic in motion."</h3>
+              <ul><li>✓ Daily lectures</li><li>✓ Notes</li><li>✓ Videos</li></ul>
+              <div class="price">$18.00</div>
+              <button class="buy-btn">Add to cart</button>
+            </div>
+          </div>
+          </a>
+    </div>
+    <div class="carousel-arrow right" onclick="moveSlide(1)">&#10095;</div>
+  </div>
+  <div class="earn">
+    <h1>Digitalpreneurship!!</h1>
+  </div>
+  <h1 class="hi">Explore Our Top Online Freelancing Courses</h1>
+  <div class="slider-container">
+  <div class="slider" id="cardSlider">
+  <a href="ai.php">
+    <div class="card">
+      <img src="OIP (7).jpeg" alt="Course 1">
+      <div class="card-content">
+        <h3>The Complete AI Guide: "<br>" Learn 
+          ChatGPT...</h3>
+        <p>Ashok kumar Mishra</p>
+        <div class="star-rating">⭐ 4.5 (50,686)</div>
+        <div class="price">₹589 <span class="old-price">₹2,739</span></div>
+        <div class="badge" style="background: #00a885;">Add to cart</div>
+      </div>
+    </div>
+  </a>
+  <a href="webd.php">
+    <div class="card">
+      <img src="webd.jpg" alt="Course 2" class="web">
+      <div class="card-content">
+        <h3>Website Development:"<br>" Design is intelligence made visible.</h3>
+        <p>Ashok kumar Mishra</p>
+        <div class="star-rating">⭐ 4.3 (1,937)</div>
+        <div class="price">₹589 <span class="old-price">₹3,199</span></div>
+        <div class="badge">Add to cart</div>
+      </div>
+    </div>
+  </a>
+  <a href="marketing.php">
+    <div class="card">
+      <img src="Digital.jpg" alt="Course 3">
+      <div class="card-content">
+        <h3>Digital Marketing: "Traffic is power"</h3>
+        <p>Ashok kumar Mishra</p>
+        <div class="star-rating">⭐ 4.6 (757)</div>
+        <div class="price">₹669 <span class="old-price">₹889</span></div>
+        <div class="badge">Add to cart</div>
+      </div>
+    </div>
+  </a>
+  <a href="cyber.php">
+    <div class="card">
+      <img src="cyber.jpg" alt="Course 4">
+      <div class="card-content">
+        <h3>Cyber Security: "<br>"Hackers don’t break in, they log in</h3>
+        <p>Ashok kumar Mishra</p>
+        <div class="star-rating">⭐ 4.2 (333)</div>
+        <div class="price">₹599 <span class="old-price">₹799</span></div>
+        <div class="badge">Add to cart</div>
+      </div>
+    </div>
+  </a>
+  <a href="net.php">
+    <div class="card">
+      <img src="networking.jpg" alt="Course 5">
+      <div class="card-content">
+        <h3>Networking: In networking, every connection counts</h3>
+        <p>Ashok kumar Mishra</p>
+        <div class="star-rating">⭐ 4.4 (123)</div>
+        <div class="price">₹499 <span class="old-price">₹1,299</span></div>
+        <div class="badge">Add to cart</div>
+      </div>
+    </div>
+  </a>
+  <a href="app.php">
+    <div class="card">
+      <img src="app.jpg" alt="Course 6">
+      <div class="card-content">
+        <h3>Application Development: Apps aren't built. They're crafted</h3>
+        <p>Ashok kumar Mishra</p>
+        <div class="star-rating">⭐ 4.8 (412)</div>
+        <div class="price">₹749 <span class="old-price">₹2,499</span></div>
+        <div class="badge" style="background: #00a885;">Add to cart</div>
+      </div>
+    </div>
+  </a>
+<a href="hardware.php">
+    <div class="card">
+      <img src="hardware.jpeg" alt="Course 7">
+      <div class="card-content">
+        <h3>Hardware: "Built to last. Engineered to lead."</h3>
+        <p>Alice Jones</p>
+        <div class="star-rating">⭐ 4.7 (689)</div>
+        <div class="price">₹599 <span class="old-price">₹1,899</span></div>
+        <div class="badge">Add to cart</div>
+      </div>
+    </div>
+  </div>
+</a>
+  <div class="scroll-arrow" onclick="scrollSlider()">&#10095;</div>
+</div>
+<section class="hero-section">
+    <div class="hero-text">
+      <h1>AI for Business Leaders</h1>
+      <p>Build an AI-habit for you and your team that builds hands-on skills to help you lead effectively.</p>
+      <a href="ai1.php">Start Learning →</a>
+    </div>
+    <div class="card-stack">
+      <img src="ai_for_business_leaders_photo__1_.png" alt="img1">
+    </div>
+  </section>
+  <div class="popup-form" id="popupForm">
+      <div class="popup-content">
+        <span class="close-btn" onclick="closePopup()">&times;</span>
+        <div class="form-left">
+          <h2>Advance Your Career</h2>
+          <p>Fill in your information, and our team will connect with you shortly.</p>
+          <form>
+            <input type="text" placeholder="Full name *" required><br>
+            <input type="email" placeholder="Email address *" required><br>
+            <input type="tel" placeholder="Mobile number *" required><br>
+            <select required>
+              <option value="">Select course *</option>
+              <option>Web Development</option>
+              <option>AI & ML</option>
+              <option>Cyber Security</option>
+              <option>Python</option>
+              <option>Java</option>
+              <option>JavaScript</option>
+              <option>PHP</option>
+              <option>Application Development</option>
+              <option>Others</option>
+            </select><br>
+            <label><input type="checkbox" required> I authorize contact via email, SMS, WhatsApp, and voice call.</label><br>
+           
+            <input type="submit" value="Apply Now" class="apply-btn">
+          </form>
+        </div>
+        <div class="form-right">
+          <img src="helplady.webp" alt="Representative" />
+        </div>
+      </div>
+    </div>
+    <div class="fixed-contact-bar">
+        <a href="tel:+919229068722" class="contact-link">
+          <i class="fas fa-comments"></i>
+          <span>Chat</span>
+        </a>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kashyapsrijan11@gmail.com&su=Inquiry&body=Hello," target="_blank" class="contact-link">
+          <i class="fas fa-envelope"></i>
+          <span>Email</span>
+        </a>
+        <a href="tel:+919229068722" class="contact-link">
+          <i class="fas fa-mobile-alt"></i>
+          <span>Text</span>
+        </a>
+      </div>
+<footer style="background-color: #2e2e2e; color: white; padding: 40px 20px 20px;">
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+    <div style="flex: 1 1 250px; margin-bottom: 20px;">
+      <img src="Screenshot 2025-07-30 152449.png" alt="LOGUS Logo" style="width: 150px;height: 150; margin-bottom: 10px;">
+    </div>
+    <div style="flex: 3 1 500px; display: flex; justify-content: space-between; flex-wrap: wrap;">
+      <div>
+        <p><strong>Learning</strong></p>
+        <p>Learning Catalog</p>
+        <p>Find an Academy</p>
+        <p>Career Resources</p>
+      </div>
+      <div>
+        <p><strong>Partner</strong></p>
+        <p>Teach with us</p>
+        <p>Partner with us</p>
+        <p>Find an ASC or ITC Partner</p>
+      </div>
+      <div>
+        <p><strong>Support</strong></p>
+        <p>Support</p>
+        <a href="about.php" style="color: white; text-decoration: none;">About Us</a>
+      </div>
+    </div>
+    <div style="flex: 1 1 200px; text-align: right;">
+      <a href="#" style="color: white; margin: 0 5px;"><i class="fab fa-youtube fa-lg"></i></a>
+      <a href="#" style="color: white; margin: 0 5px;"><i class="fab fa-facebook-f fa-lg"></i></a>
+      <a href="#" style="color: white; margin: 0 5px;"><i class="fab fa-instagram fa-lg"></i></a>
+      <a href="#" style="color: white; margin: 0 5px;"><i class="fab fa-linkedin-in fa-lg"></i></a>
+      <a href="#" style="color: white; margin: 0 5px;"><i class="fab fa-x-twitter fa-lg"></i></a>
+    </div>
+  </div>
+  <hr style="margin: 20px 0; border-color: #444;">
+  <div style="display: flex; justify-content: space-between; flex-wrap: wrap; font-size: 14px;">
+    <p>© 2025 LOGUS. All rights reserved.</p>
+    <div>
+      <a href="#" style="color: white; margin-right: 15px;">Terms</a>
+      <a href="#" style="color: white; margin-right: 15px;">Privacy</a>
+      <a href="#" style="color: white; margin-right: 15px;">Cookies</a>
+      <a href="#" style="color: white; margin-right: 15px;">Accessibility</a>
+    </div>
+  </div>
+</footer>
+<script>
+function searchPage() {
+    let query = document.getElementById("searchBar").value.toLowerCase();
+    let allElements = document.body.getElementsByTagName("*");
+    for (let i = 0; i < allElements.length; i++) {
+        let el = allElements[i];
+        if (el.tagName === "SCRIPT" || el.tagName === "STYLE" || el.tagName === "INPUT") continue;
+        if (el.innerText) {
+            if (el.innerText.toLowerCase().includes(query)) {
+                el.style.display = ""; // Show
+            } else {
+                // Only hide block-level elements
+                if (window.getComputedStyle(el).display === "block") {
+                    el.style.display = "none";
+                }
+            }
+        }
+    }
+}
+  function scrollSlider() {
+    const slider = document.getElementById('cardSlider');
+    slider.scrollLeft += 320; 
+  }
+     function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+    
+    const slides = document.querySelectorAll(".slideshow img");
+    let slideIndex = 0;
+    setInterval(() => {
+      slides[slideIndex].classList.remove("active");
+      slideIndex = (slideIndex + 1) % slides.length;
+      slides[slideIndex].classList.add("active");
+    }, 3000);
+
+    
+    const track = document.getElementById('carousel-track');
+    let position = 0;
+
+    function moveSlide(direction) {
+      const cardWidth = 320;
+      const visibleCards = Math.floor(document.querySelector('.carousel-container').offsetWidth / cardWidth);
+      const totalCards = track.children.length;
+      const maxPosition = totalCards - visibleCards;
+
+      position += direction;
+      if (position < 0) position = maxPosition;
+      if (position > maxPosition) position = 0;
+
+      track.style.transform = `translateX(-${position * cardWidth}px)`;
+    }
+  setTimeout(() => {
+    document.getElementById("popupForm").style.display = "flex";
+  }, 5000);
+
+  
+  function closePopup() {
+    document.getElementById("popupForm").style.display = "none";
+  }
+  </script>
+</body>
+</html>

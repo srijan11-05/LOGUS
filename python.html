@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <style>
+         body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fef0e6; 
+      color: #111827;
+      padding: 30px;
+    }
+    a{
+        text-decoration:none;
+    }
+      .carousel-container {
+      position: relative;
+      width: 90%;
+      margin: 50px auto;
+      overflow: hidden;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .course-card {
+      min-width: 300px;
+      margin: 0 10px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .course-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .course-content {
+      padding: 15px;
+    }
+
+    .course-content h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .course-content ul {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px;
+    }
+
+    .course-content ul li {
+      font-size: 14px;
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .price {
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .buy-btn {
+      background-color: purple;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 24px;
+      background: rgba(0, 0, 0, 0.5);
+      color: white;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    .carousel-arrow.left {
+      left: 0;
+    }
+
+    .carousel-arrow.right {
+      right: 0;
+    }
+    .breadcrumb {
+      color: #6b21a8;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .breadcrumb a {
+      color: #6b21a8;
+      text-decoration: none;
+    }
+
+    .breadcrumb span {
+      color: #111;
+    }
+
+    .course-heading {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 36px;
+      font-weight: bold;
+      margin-top:-500px;
+    }
+
+    .course-heading i {
+      font-size: 36px;
+      color: #111;
+    }
+    .description {
+      font-size: 16px;
+      line-height: 1.6;
+     margin-top:150px;
+      max-width: 700px;
+      margin-left:50px;
+      margin-top:40px;
+    }
+
+    .description a {
+      color: #6b21a8;
+      text-decoration: underline;
+      font-weight: 500;
+    }
+
+    @media screen and (max-width: 600px) {
+      .course-heading {
+        font-size: 26px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .course-heading i {
+        font-size: 28px;
+      }
+    }
+    </style>
+</head>
+<body>
+<?php
+    require_once 'header.php'
+    ?>
+     <div class="carousel-container">
+    <!-- <div class="carousel-arrow left" onclick="moveSlide(-1)">&#10094;</div> -->
+    <div class="carousel-track" id="carousel-track">
+    <a href="python.php">
+      <div class="course-card">
+        <img src="OIP (1).jpeg">
+        <div class="course-content">
+          <h3>Python: Where clarity meets power</h3>
+          <ul><li>✓ Daily lectures</li><li>✓ Notes</li><li>✓ Videos</li></ul>
+          <div class="price">$40.00</div>
+          <button class="buy-btn">Buy Now</button>
+        </div>
+      </div>
+      </a>
+
+
+  <div class="course-heading">
+    <i class="fab fa-python"></i>
+    Python courses
+  </div>
+ 
+  <div class="description">
+    Python is a general-purpose, versatile, and powerful programming language. It's a great first language because Python code is concise and easy to read. Whatever you want to do, python can do it. From web development to machine learning to data science, Python is the language for you. ✨ One of Python’s greatest strengths lies in its simplicity. Its readable syntax allows developers to focus on solving problems rather than struggling with complex code structures. This makes it ideal not only for beginners but also for experienced professionals who want to develop high-quality software quickly. Python is dynamically typed and interpreted, which means you can run code as you write it, making debugging and testing faster and more efficient.
+
+Python is also incredibly versatile. It’s widely used in web development with frameworks like Django and Flask, both of which make it easy to build secure, scalable applications. In the data science world, Python dominates thanks to powerful libraries such as NumPy, Pandas, and Matplotlib. For machine learning and AI, frameworks like TensorFlow, Keras, and PyTorch allow developers to build and train advanced models used in everything from recommendation systems to autonomous vehicles.
+
+Beyond technical applications, Python is also used in automation, game development, desktop apps, IoT devices, and even blockchain. It supports a variety of programming paradigms including object-oriented, functional, and procedural, giving developers the flexibility to structure their code the way they prefer.
+
+Python’s strong and active community is another major advantage. There are countless tutorials, forums, and open-source projects available, making it easier for newcomers to learn and for professionals to collaborate. Frequent updates and improvements ensure that Python stays modern and relevant in today’s fast-changing tech environment.
+
+Whether you're automating a simple task or building a cutting-edge AI model, Python offers the tools, community, and reliability to make it possible. That’s why it remains one of the most loved and in-demand programming languages in the world today.
+    <a href="https://en.wikipedia.org/wiki/Python_(programming_language)">Tell me more</a>
+  </div>
+  
+
+    
+</body>
+</html>

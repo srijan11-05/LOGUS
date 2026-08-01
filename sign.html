@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up Page</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      max-width: 1000px;
+      width: 100%;
+      padding: 40px;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .illustration {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+    }
+
+    .illustration img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 50%;
+    }
+
+    .form-container {
+      flex: 1;
+    }
+
+    .form-container h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input[type="text"],
+    input[type="email"] {
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      width: 100%;
+    }
+
+    label {
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="checkbox"] {
+      width: auto;
+    }
+
+    .submit-btn {
+      background-color: #a435f0;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .submit-btn:hover {
+      background-color: #902bd1;
+    }
+
+    .social-options {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .social-options hr {
+      margin: 20px 0;
+      border: none;
+      border-top: 1px solid #ccc;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .social-icons img {
+      width: 40px;
+      height: 40px;
+      cursor: pointer;
+    }
+
+    .terms {
+      margin-top: 15px;
+      font-size: 12px;
+      color: #777;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        padding: 20px;
+      }
+      .illustration img {
+        max-width: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+    
+
+  <div class="container">
+    
+    <div class="illustration">
+      <img src="sign.webp" alt="Illustration" />
+    </div>
+
+        <div class="form-container">
+      <h2>Sign up with email</h2>
+      <form>
+        <input type="text" placeholder="Full name" required />
+        <input type="email" placeholder="Email" required />
+
+        <label>
+          <input type="checkbox" checked />
+          Send me special offers, personalized recommendations, and learning tips.
+        </label>
+
+        <button type="submit" class="submit-btn">
+          <span>&#9993;</span> Continue with email
+        </button>
+      </form>
+
+      <div class="social-options">
+        <hr />
+        <p>Other sign up options</p>
+        <div class="social-icons">
+          <img src="https://cdn-icons-png.flaticon.com/512/281/281764.png" alt="Google" />
+          <img src="https://cdn-icons-png.flaticon.com/512/145/145802.png" alt="Facebook" />
+          <img src="https://cdn-icons-png.flaticon.com/512/731/731985.png" alt="Apple" />
+        </div>
+      </div>
+
+      <div class="terms">
+        By signing up, you agree to our <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.
+      </div>
+    </div>
+  </div>
+  
+</body>
+</html>
